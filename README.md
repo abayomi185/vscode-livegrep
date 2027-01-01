@@ -1,14 +1,41 @@
-# vscode-livegrep
-A ripgrep extension for Visual Studio Code to mimic Telescope in Neovim, in the command palette
+# Live Grep
 
-## Features
+Ripgrep in the VS Code command palette, like Telescope's live grep in Neovim. The results change as you type.
 
-- Use ripgrep as normal
-- Bind livegrep to a keyboard shortcut using the vscode shortcut command `livegrep.search`
+![Searching a workspace from the command palette](https://github.com/abayomi185/vscode-livegrep/blob/main/docs/animation.gif?raw=true)
 
-![screenshot](https://github.com/abayomi185/vscode-livegrep/blob/main/docs/animation.gif?raw=true)
+## Install
 
-## Release Notes
+Get [Live Grep from the Marketplace](https://marketplace.visualstudio.com/items?itemName=YomiTosh.livegrep), or run:
+
+```sh
+code --install-extension YomiTosh.livegrep
+```
+
+Ripgrep comes with it on Windows, Linux and macOS.
+
+## Use
+
+| Command | Searches |
+| --- | --- |
+| `LiveGrep: Search Workspace` | Every folder in the workspace |
+| `LiveGrep: Search Current Folder` | The folder of the file you have open |
+
+Searches ignore case. Put a word in quotes to match its case. Open the search again to see your recent searches.
+
+To open it with a key, add this to `keybindings.json`:
+
+```json
+{ "key": "ctrl+alt+f", "command": "livegrep.search" }
+```
+
+For the current folder, the command is `livegrep.searchCurrent`.
+
+## Credits
+
+Forked from [bokuweb/vscode-ripgrep](https://github.com/bokuweb/vscode-ripgrep).
+
+## Release notes
 
 ### 0.4
 - Make workspaces with multiple folders supported
